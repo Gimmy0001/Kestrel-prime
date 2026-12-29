@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<title>LinkedIn cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f2ea;--panel:#fffdf9;--ink:#1e1812;--soft:#5c5145;--line:#e3d9ca;--acc:#9a6f35;--sup:#3d5a75;--mute:#a99c8a;--red:#b8321f;--grn:#3f7a4c}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:627px;overflow:hidden;font:16px/1.5 Inter,sans-serif;color:var(--ink)}
+.card{display:none;width:1200px;height:627px;position:relative}
+.card.on{display:grid}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+.dark{background:#1a1511 radial-gradient(ellipse 700px 420px at 80% 40%,rgba(150,122,86,.22),transparent 70%);color:#f1e8da}
+.light{background:var(--bg)}
+.foot{position:absolute;left:56px;right:56px;bottom:24px;display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.dark .foot{color:#bfb19d}
+.screen{border-radius:10px;overflow:hidden;background:#000;box-shadow:0 14px 34px rgba(0,0,0,.35);border:1px solid #3a3128}
+.screen::before{content:"";display:block;height:16px;background:#2a231c radial-gradient(circle at 11px 8px,#c0694f 3px,transparent 4px),radial-gradient(circle at 23px 8px,#c7a05e 3px,transparent 4px)}
+.screen img{display:block;width:100%}
+/* cover */
+#cover{grid-template-columns:430px 1fr;gap:40px;padding:56px}
+#cover .me{display:flex;flex-direction:column;justify-content:center}
+#cover img.ph{width:150px;height:150px;border-radius:50%;border:3px solid #d6ad6c;margin-bottom:22px}
+#cover h1{font-size:50px}
+#cover p{color:#d9ccb8;font-size:18px;margin:16px 0 0}
+#cover ul{list-style:none;padding:0;margin:0;display:grid;gap:14px;align-content:center}
+#cover li{border-top:1px solid #4a3e31;padding-top:12px}
+#cover li b{font-family:"Cormorant Garamond",serif;font-size:32px;color:#d6ad6c;display:block;line-height:1.1}
+#cover li span{color:#cdbfa9;font-size:16px}
+/* project cards */
+.proj{grid-template-columns:360px 1fr;gap:34px;padding:48px 56px 64px}
+.proj .txt{display:flex;flex-direction:column;justify-content:center}
+.proj .tag{color:#d6ad6c;font-weight:600;font-size:15px;margin-bottom:10px}
+.proj h2{font-size:44px}
+.proj ul{padding-left:18px;margin:18px 0 0;color:#d9ccb8;font-size:16px}
+.proj li{margin:6px 0}
+.col{position:relative}
+.col .a{position:absolute;left:0;top:0;width:86%}
+.col .b{position:absolute;right:0;bottom:0;width:52%}
+.col .c{position:absolute;right:0;top:0;width:52%}
+/* chart cards */
+.chart{grid-template-rows:auto 1fr;padding:44px 56px 60px}
+.chart .tag{color:var(--acc);font-weight:600;font-size:15px}
+.chart h2{font-size:38px;margin-top:6px;max-width:1000px}
+.fig{position:relative;margin-top:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{fill:var(--ink);font-weight:500;font-size:15px}
+svg .val{fill:var(--ink);font-weight:600;font-size:15px}
+svg .red{fill:var(--red)}svg .grn{fill:var(--grn)}
+svg .grid{stroke:var(--line)}
+svg .over{stroke:var(--red);opacity:.45}svg .under{stroke:var(--grn);opacity:.45}
+svg .bud{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+svg .overdot{fill:var(--red)}svg .underdot{fill:var(--grn)}
+svg .mass{fill:color-mix(in srgb,var(--acc) 16%,transparent)}
+svg .stn{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+svg .stn.hot{fill:var(--acc);stroke:var(--acc)}
+svg .inv{fill:#fff;stroke:none}
+svg .flow{stroke:var(--acc);stroke-width:3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:14px}
+.cohort{font-size:14px}
+.ch,.cr{display:grid;align-items:center;grid-template-columns:5em repeat(6,1fr);gap:4px;margin-bottom:4px}
+.ch span{color:var(--soft);font-size:13px;text-align:center}.ch span:first-child,.cr span{text-align:left}
+.cr b{font-weight:500;text-align:center;padding:9px 0;border-radius:6px;background:color-mix(in srgb,var(--sup) calc(var(--a)*85%),transparent)}
+.cr i{align-self:stretch;border-radius:6px;border:1px dashed var(--line)}
+</style></head><body>
+
+<section class="card dark" id="cover">
+  <div class="me"><img class="ph" src="img/james.jpg" alt=""><h1>James Onaji</h1>
+    <p>Data analytics · Data engineering · Dashboards · Business systems</p>
+    <p>Open to remote work worldwide</p></div>
+  <ul>
+    <li><b>Live dashboards</b><span>Excel, Power BI and web dashboards that update themselves</span></li>
+    <li><b>Clean data pipelines</b><span>Bank exports, ledgers and app data checked into one database</span></li>
+    <li><b>3 systems in daily use</b><span>Company operating system, accounts dashboard, daily command centre</span></li>
+    <li><b>Engineering background</b><span>Civil engineer (HND), 5 years in operations, admin and accounts</span></li>
+  </ul>
+  <div class="foot"><span>linkedin.com/in/james-onaji-284244454</span><span>Kestrel Prime</span></div>
+</section>
+
+<section class="card dark proj" id="kibms">
+  <div class="txt"><span class="tag">Built by me · live pilot</span><h2>KIBMS: a company operating system</h2>
+    <ul><li>A dashboard for each role: CEO, accountant, HR, staff</li><li>Finance, invoicing, orders, HR and leave on one database</li><li>Numbered PDF quotations, invoices and letters</li><li>Approval queue before anything is paid</li></ul></div>
+  <div class="col"><div class="screen a"><img src="img/kibms_ceo_command_centre.jpg" alt=""></div><div class="screen b"><img src="img/kibms_hr.jpg" alt=""></div></div>
+  <div class="foot"><span>Python · Django · PostgreSQL · Docker</span><span>Names and figures blurred</span></div>
+</section>
+
+<section class="card dark proj" id="bhr">
+  <div class="txt"><span class="tag">Built by me · in daily use</span><h2>Accounts dashboard for a building-services firm</h2>
+    <ul><li>Imports the Excel cash book and bank statements</li><li>Bank reconciliation, petty cash, statements, approvals</li><li>12-month cash flow and spending by category</li><li>Fills the company's Excel templates for month-end</li></ul></div>
+  <div class="col"><div class="screen a"><img src="img/bhr_dashboard_charts.jpg" alt=""></div><div class="screen b"><img src="img/bhr_dashboard_top.jpg" alt=""></div></div>
+  <div class="foot"><span>Data import · reconciliation · reporting</span><span>Money figures blurred</span></div>
+</section>
+
+<section class="card light chart" id="cost">
+  <div><span class="tag">Sample analysis · construction cost control</span><h2 data-costsum></h2></div>
+  <div class="fig"><svg data-chart="cost"></svg></div>
+  <div class="foot"><span>James Onaji · data analytics</span><span>Sample data: synthetic figures</span></div>
+</section>
+
+<section class="card light chart" id="sales">
+  <div><span class="tag">Sample analysis · sales and retention</span><h2>Online sales more than doubled and new customers stay longer</h2></div>
+  <div class="two"><div class="fig"><svg data-chart="sales"></svg></div><div><div class="cohort" data-cohort></div><p style="font-size:13px;color:var(--soft);margin:6px 0 0">Share of each month's new customers who bought again, months 1 to 6</p></div></div>
+  <div class="foot"><span>James Onaji · data analytics</span><span>Sample data: synthetic figures</span></div>
+</section>
+
+<section class="card light chart" id="pipe">
+  <div><span class="tag">Data engineering · how my systems work</span><h2>From raw files to live dashboards: data is checked once on the way in, so every report agrees</h2></div>
+  <div class="fig"><svg data-chart="pipe"></svg></div>
+  <div class="foot"><span>James Onaji · data engineering</span><span>The pipeline behind KIBMS and the BHR dashboard</span></div>
+</section>
+
+<script src="charts.js"></script>
+<script>{
+  const id = (location.hash || '#cover').slice(1);
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.two .fig').forEach(f => f.style.height = '400px');
+  window.drawAll();
+}</script>
+</body></html>
